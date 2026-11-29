@@ -9,7 +9,7 @@ Man gibt eine Adresse ein und hört, was ein Screenreader von der Seite vorliest
 
 Danach erklärt Hörprobe die wichtigsten Mängel in einfacher Sprache und zeigt, wie man sie **an der Quelle** behebt.
 
-> **Status:** Konzeptphase. Dieses Repository enthält Idee, Aufbau und Fahrplan. Der Code entsteht ab Juni 2027.
+> **Status:** früher Prototyp (0.1). Die Vorlese-Simulation als Text und die Klartext-Prüfung laufen bereits. Audio für alle Systeme, Mehrsprachigkeit und Reparatur folgen laut [Fahrplan](ROADMAP.md).
 
 ## Warum?
 
@@ -18,6 +18,37 @@ Danach erklärt Hörprobe die wichtigsten Mängel in einfacher Sprache und zeigt
 - Viele greifen deshalb zu proprietären **Overlay-Widgets**, die per Zeile Code Barrierefreiheit versprechen. Diese Widgets verdecken Mängel, statt sie zu beheben. 2025 hat die US-Handelsaufsicht FTC einen der bekanntesten Anbieter wegen irreführender Versprechen zu einer Zahlung von 1 Mio. US-$ verpflichtet.
 
 Hörprobe ist die freie Gegenbewegung: **hören, verstehen, wirklich reparieren.**
+
+## Ausprobieren
+
+```bash
+git clone https://github.com/meaicreadig/hoerprobe && cd hoerprobe
+npm install && npx playwright install chromium
+node bin/hoerprobe.mjs beispiele/schlecht.html      # Beispielseite mit typischen Fehlern
+node bin/hoerprobe.mjs https://deine-website.de     # eigene Website
+node bin/hoerprobe.mjs beispiele/schlecht.html --sprechen   # vorlesen lassen (Prototyp: macOS)
+```
+
+Ausgabe für die Beispielseite (gekürzt):
+
+```
+So klingt die Seite (Auszug):
+  ⚠ „Link.“
+  ⚠ „Grafik.“
+  ⚠ „Schaltfläche.“
+    „Überschrift Ebene 3, Willkommen bei Muster Malerbetrieb.“
+  ⚠ „Grafik.“
+  ⚠ „Schaltfläche.“
+
+8 von 10 Links, Schaltflächen, Bildern und Feldern haben keinen Namen.
+
+Wichtigste Mängel, nach Wirkung sortiert:
+  1. Schaltflächen ohne Namen (2×)
+     Wer kommt nicht weiter: Screenreader sagen nur „Schaltfläche“. Niemand weiß, was passiert, wenn man sie drückt.
+     So beheben: Jede Schaltfläche braucht sichtbaren Text oder ein aria-label, z. B. <button aria-label="Menü öffnen">.
+```
+
+Dieselbe Seite korrigiert (`beispiele/gut.html`) klingt so: „Schaltfläche, Menü öffnen.“ · „Schaltfläche, Nachricht senden.“
 
 ## Was Hörprobe tun soll
 

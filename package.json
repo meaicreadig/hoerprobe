@@ -1,0 +1,15 @@
+{
+  "name": "hoerprobe",
+  "version": "0.1.0",
+  "description": "So klingt deine Website, wenn man sie nicht sieht – freie Alternative zu Barrierefreiheits-Overlays.",
+  "type": "module",
+  "bin": { "hoerprobe": "bin/hoerprobe.mjs" },
+  "scripts": { "demo": "node bin/hoerprobe.mjs beispiele/schlecht.html", "test": "node --test test/vorlesen.test.mjs" },
+  "license": "EUPL-1.2",
+  "author": "Emin Akyol",
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "@axe-core/playwright": "^4.13.0",
+    "playwright": "^1.62.1"
+  }
+}
